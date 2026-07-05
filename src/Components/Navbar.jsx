@@ -38,7 +38,7 @@ const Navbar = () => {
               </li>
             </ul>
           </div>
-          <NavLink to={'/'} className="font-bold text-2xl">HomeDecor</NavLink>
+          <NavLink to={'/'} className="font-bold text-xl md:text-2xl">HomeDecor</NavLink>
         </div>
         <div className="navbar-center"></div>
         <div className="navbar-end">

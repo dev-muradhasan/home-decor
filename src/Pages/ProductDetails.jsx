@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams } from 'react-router';
 import useProducts from '../Hooks/useProducts';
+import { updateList } from '../Utilities/LocalStorage';
 
 const ProductDetails = () => {
     const {id} = useParams();
@@ -9,18 +10,18 @@ const ProductDetails = () => {
     if(loading) return <p>Loading.....</p>
     const { name, category, price, image, description } = product || {};
 
-    const handleAddToWishlist = ()=> {
-        const existingList = JSON.parse(localStorage.getItem('wishlist'));
-        let updatedList = [];
-        if(existingList){
-            const isDuplicate = existingList.some(p=>p.id === product.id)
-            if(isDuplicate) return alert('Sorry vai')
-            updatedList = [...existingList, product]
-        } else{
-            updatedList.push(product)
-        }
-        localStorage.setItem('wishlist', JSON.stringify(updatedList))
-    }
+    // const handleAddToWishlist = ()=> {
+    //     const existingList = JSON.parse(localStorage.getItem('wishlist'));
+    //     let updatedList = [];
+    //     if(existingList){
+    //         const isDuplicate = existingList.some(p=>p.id === product.id)
+    //         if(isDuplicate) return alert('Sorry vai')
+    //         updatedList = [...existingList, product]
+    //     } else{
+    //         updatedList.push(product)
+    //     }
+    //     localStorage.setItem('wishlist', JSON.stringify(updatedList))
+    // }
     return (
       <div className="card bg-base-100 shadow-sm border">
         <figure className="h-84 overflow-hidden">
@@ -32,7 +33,7 @@ const ProductDetails = () => {
           <p>Category: {category}</p>
           <p>Price: ${price}</p>
           <div className="card-actions justify-end">
-            <button onClick={handleAddToWishlist} className='btn btn-outline'>Add to Wishlist</button>
+            <button onClick={()=>updateList(product)} className='btn btn-outline'>Add to Wishlist</button>
           </div>
         </div>
       </div>

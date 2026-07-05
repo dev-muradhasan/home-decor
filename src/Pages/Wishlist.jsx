@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { loadWishlist, removeFromWishlist } from "../Utilities/LocalStorage";
 
 const Wishlist = () => {
-  const [wishlist, setWishlist] = useState([]);
+  const [wishlist, setWishlist] = useState(()=>loadWishlist());
   const [sortOrder, setSortOrder] = useState('none');
-  useEffect(() => {
-    const savedList = JSON.parse(localStorage.getItem("wishlist"));
-    if (savedList) setWishlist(savedList);
-  }, []);
+
+//   useEffect(() => {
+//     const savedList = JSON.parse(localStorage.getItem("wishlist"));
+//     if (savedList) setWishlist(savedList);
+//   }, []);
 
   if(!wishlist.length) return <p>No data found</p>
 
   const handleRemove =(id)=>{
-    const existingList = JSON.parse(localStorage.getItem('wishlist'));
-    const updatedList = existingList.filter(p=>p.id !== id)
+    // for remove product from wishlist
+     removeFromWishlist(id)
     // for ui instant update
-    setWishlist(updatedList)
-
-    localStorage.setItem('wishlist', JSON.stringify(updatedList))
+    setWishlist(pre=> pre.filter(p=> p.id !== id))
   }
 
   const sortedItem = (() => {
@@ -43,8 +43,8 @@ const Wishlist = () => {
 
 
   return (
-    <div>
-      <div className="flex justify-between items-center pb-5">
+    <div className="pt-3 md:pt-0">
+      <div className="flex flex-col-reverse md:flex-row gap-3 md:gap-  justify-between items-center pb-1 md:pb-5 space-y-3">
         <h3 className="text-3xl font-semibold">
           Wishlist{" "}
           <span className="text-sm text-gray-500">
