@@ -27,7 +27,7 @@ const router = createBrowserRouter([
         Component: Wishlist,
       },
       {
-        path: "/productDetails",
+        path: "/product/:id",
         Component: ProductDetails,
       },
     ],
